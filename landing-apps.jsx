@@ -452,7 +452,88 @@ function OnitMock({ t, m }) {
   );
 }
 
+// ── PadelTag · voice scoreboard (iOS + watch) ──────────────
+// Colors follow the real app: near-black court, ball-lime accent.
+function PadelTagMock({ t, m }) {
+  const LIME = '#D7EB5A', BG = '#0F1114', LINE = 'rgba(255,255,255,0.14)';
+  const team = (name, pts, games, serving) => (
+    <div style={{ flex: 1, borderRadius: 16, border: `1px solid ${serving ? LIME : LINE}`, background: serving ? 'rgba(215,235,90,0.08)' : 'rgba(255,255,255,0.03)', padding: '12px 10px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+      <span style={{ fontSize: 10, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.6)' }}>{name}</span>
+      <span style={{ fontFamily: "'Hanken Grotesque', sans-serif", fontWeight: 700, fontSize: 64, lineHeight: 1, color: serving ? LIME : '#fff', fontVariantNumeric: 'tabular-nums', letterSpacing: '-0.04em' }}>{pts}</span>
+      <span style={{ fontSize: 10, color: 'rgba(255,255,255,0.55)' }}>{m.games} · {games}</span>
+      <span style={{ height: 16, fontSize: 9, letterSpacing: '0.12em', textTransform: 'uppercase', color: LIME, display: 'flex', alignItems: 'center', gap: 4 }}>
+        {serving && <><span style={{ width: 7, height: 7, borderRadius: '50%', background: LIME }} />{m.serve}</>}
+      </span>
+    </div>
+  );
+  return (
+    <div style={{ position: 'relative', paddingRight: 56 }}>
+      <ScreenFrame device="iphone" width={240} height={480}>
+        <div style={{ position: 'absolute', inset: 0, background: BG, color: '#fff', fontFamily: "'Plus Jakarta Sans', sans-serif", padding: '44px 14px 16px', display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10, color: 'rgba(255,255,255,0.6)', letterSpacing: '0.08em' }}>
+            <span>{m.set}</span><span style={{ fontVariantNumeric: 'tabular-nums' }}>3 – 2 · 24:10</span>
+          </div>
+          <div style={{ display: 'flex', gap: 8 }}>
+            {team(m.us, '30', 3, true)}
+            {team(m.them, '15', 2, false)}
+          </div>
+          {/* the voice line — what you hear in your ear */}
+          <div style={{ marginTop: 'auto', borderRadius: 14, background: 'rgba(255,255,255,0.06)', border: `1px solid ${LINE}`, padding: '10px 12px', display: 'flex', gap: 9, alignItems: 'flex-start' }}>
+            <span style={{ display: 'flex', gap: 2, alignItems: 'center', height: 14, flexShrink: 0, marginTop: 1 }}>
+              {[6, 12, 8, 14, 5].map((h, i) => <span key={i} style={{ width: 2.5, height: h, borderRadius: 2, background: LIME }} />)}
+            </span>
+            <span style={{ fontSize: 11.5, lineHeight: 1.45, color: '#fff' }}>{m.say}</span>
+          </div>
+          <div style={{ textAlign: 'center', fontSize: 9, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.5)' }}>{m.tag}</div>
+        </div>
+      </ScreenFrame>
+      {/* Apple Watch — same score on the wrist */}
+      <div style={{ position: 'absolute', right: 0, bottom: 150, width: 104, height: 124, borderRadius: 30, background: 'linear-gradient(180deg, #2a2a2a, #0e0e0e)', padding: 6, boxShadow: '0 20px 40px -14px rgba(60,30,10,0.45)' }}>
+        <div style={{ width: '100%', height: '100%', borderRadius: 24, background: BG, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2, fontFamily: "'Hanken Grotesque', sans-serif" }}>
+          <span style={{ fontSize: 8, letterSpacing: '0.14em', textTransform: 'uppercase', color: LIME, fontFamily: "'Plus Jakarta Sans', sans-serif" }}>● {m.serve}</span>
+          <span style={{ fontWeight: 700, fontSize: 30, color: '#fff', letterSpacing: '-0.03em', fontVariantNumeric: 'tabular-nums' }}>30–15</span>
+          <span style={{ fontSize: 9, color: 'rgba(255,255,255,0.55)', fontFamily: "'Plus Jakarta Sans', sans-serif" }}>3 – 2</span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ── Clipdeck · clipboard history panel (macOS) ─────────────
+// Colors follow the real app: system blue accent, frosted panel.
+function ClipdeckMock({ t, m }) {
+  const ACCENT = '#007AFF';
+  const kindIcon = (k, v) => {
+    if (k === 'color') return <span style={{ width: 14, height: 14, borderRadius: 4, background: v }} />;
+    const g = { link: '↗', text: 'Aa', image: '▣' }[k];
+    return <span style={{ fontSize: 10, color: '#6b6b70' }}>{g}</span>;
+  };
+  return (
+    <ScreenFrame device="mac" width={460} height={290}>
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(150deg, #7B3FD4, #A13A9C 55%, #E0704A)', opacity: 0.9 }} />
+      <div style={{ position: 'absolute', left: 14, top: 12, width: 260, borderRadius: 14, background: 'rgba(250,250,252,0.94)', boxShadow: '0 18px 40px -12px rgba(0,0,0,0.45)', padding: 10, fontFamily: "-apple-system, 'Plus Jakarta Sans', sans-serif", color: '#1d1d1f' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, height: 24, padding: '0 8px', borderRadius: 7, background: 'rgba(0,0,0,0.05)', fontSize: 10.5, color: '#8a8a8e' }}>⌕ {m.search}<span style={{ marginLeft: 'auto', fontSize: 9.5 }}>⌥⌘C</span></div>
+        <div style={{ display: 'flex', gap: 4, marginTop: 8 }}>
+          {m.tabs.map((tab, i) => (
+            <span key={tab} style={{ fontSize: 10, fontWeight: 600, padding: '4px 9px', borderRadius: 6, background: i === 0 ? ACCENT : 'transparent', color: i === 0 ? '#fff' : '#6b6b70' }}>{tab}</span>
+          ))}
+        </div>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, marginTop: 6 }}>
+          {m.clips.map((c, i) => (
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 7px', borderRadius: 7, background: i === 1 ? 'rgba(0,122,255,0.1)' : 'transparent' }}>
+              <span style={{ width: 22, height: 22, borderRadius: 6, background: 'rgba(0,0,0,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>{kindIcon(c.k, c.v)}</span>
+              <span style={{ fontSize: 11, flex: 1, minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', fontFamily: c.k === 'color' ? 'ui-monospace, Menlo, monospace' : undefined }}>{c.v}</span>
+              <span style={{ fontSize: 9, color: '#8a8a8e', flexShrink: 0 }}>{c.ago}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div style={{ position: 'absolute', left: 196, bottom: 6, fontSize: 10, fontWeight: 600, padding: '5px 10px', borderRadius: 999, background: 'rgba(29,29,31,0.85)', color: '#fff', fontFamily: "-apple-system, 'Plus Jakarta Sans', sans-serif" }}>✓ {m.pasted}</div>
+    </ScreenFrame>
+  );
+}
+
 Object.assign(window, {
   withAlpha, ScreenFrame, CCVMock, VTextMock, FloFiMock, SwitcherMock, TelesuflerMock,
-  OnitMock,
+  OnitMock, PadelTagMock, ClipdeckMock,
 });

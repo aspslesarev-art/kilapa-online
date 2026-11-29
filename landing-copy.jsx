@@ -81,6 +81,20 @@ const COPY = {
           platforms: ['macOS'],
           available: true,
         },
+        {
+          name: 'PadelTag', sub: 'padel score · said out loud',
+          tagline: 'New to padel and lost the score again? PadelTag keeps it for you.',
+          desc: 'Tap the tag on your racket after each point. The app says the score out loud, tells you who serves and where to stand. With an Apple Watch, it is all on your wrist. No arguing about the score\u00a0— and no shame for asking.',
+          platforms: ['iOS', 'watchOS'],
+          available: true,
+        },
+        {
+          name: 'Clipdeck', sub: 'clipboard · with a memory',
+          tagline: 'Copied something and it vanished? Clipdeck remembers everything.',
+          desc: 'Press ⌥⌘C and see everything you copied today: text, links, screenshots. Click one and it pastes. Your card number, address and stock replies sit in a separate list, one click away.',
+          platforms: ['macOS'],
+          available: true,
+        },
       ],
       status: 'Available',
       cta: 'Open',
@@ -97,7 +111,7 @@ const COPY = {
     footer: {
       tag: 'A small studio crafting calm apps for Apple platforms.',
       cols: [
-        { h: 'Apps', l: ['CCV', 'VText', 'FloFi', 'Switcher', 'Telesufler', 'Onit'] },
+        { h: 'Apps', l: ['CCV', 'VText', 'FloFi', 'Switcher', 'Telesufler', 'Onit', 'PadelTag', 'Clipdeck'] },
       ],
       legal: '© 2026 Kelappa · Made slowly in Ubud · kelappa.studio',
     },
@@ -139,6 +153,21 @@ const COPY = {
           { name: 'Fix the villa feed',   time: '2h 05m', result: null },
         ],
         total: '3h 37m',
+      },
+      padeltag: {
+        us: 'Us', them: 'Them', serve: 'serving', set: 'Set 1', games: 'games',
+        say: '"Thirty–fifteen. You serve, stand on the right."', tag: 'tag pressed · +1 point',
+      },
+      clipdeck: {
+        search: 'Search clipboard', tabs: ['Clipboard', 'Snippets'],
+        clips: [
+          { k: 'link', v: 'balinsky.info/villa/uluwatu-3br', ago: 'now' },
+          { k: 'text', v: 'Meeting moved to Monday 10:00', ago: '2 min' },
+          { k: 'color', v: '#E0704A', ago: '9 min' },
+          { k: 'image', v: 'Screenshot 12:41.png', ago: '14 min' },
+          { k: 'text', v: 'Invoice #2207 — paid', ago: '1 h' },
+        ],
+        pasted: 'Pasted',
       },
     },
   },
@@ -221,6 +250,20 @@ const COPY = {
           platforms: ['macOS'],
           available: true,
         },
+        {
+          name: 'PadelTag', sub: 'счёт в\u00a0паделе · вслух',
+          tagline: 'Только начали играть в\u00a0падел и\u00a0сбились со\u00a0счёта? PadelTag считает за\u00a0вас.',
+          desc: 'После очка нажмите кнопку на\u00a0ракетке. Приложение скажет счёт вслух, подскажет, кто подаёт и\u00a0куда встать. С\u00a0Apple Watch всё видно на\u00a0руке. Никаких споров о\u00a0счёте\u00a0— и\u00a0не\u00a0стыдно спрашивать.',
+          platforms: ['iOS', 'watchOS'],
+          available: true,
+        },
+        {
+          name: 'Clipdeck', sub: 'буфер обмена · с\u00a0памятью',
+          tagline: 'Скопировали и\u00a0потеряли? Clipdeck помнит всё.',
+          desc: 'Нажмите ⌥⌘C\u00a0— и\u00a0видно всё, что вы\u00a0копировали сегодня: тексты, ссылки, скриншоты. Кликнули\u00a0— вставилось. Номер карты, адрес и\u00a0готовые ответы лежат отдельным списком, в\u00a0один клик.',
+          platforms: ['macOS'],
+          available: true,
+        },
       ],
       status: 'Доступно',
       cta: 'Открыть',
@@ -237,7 +280,7 @@ const COPY = {
     footer: {
       tag: 'Небольшая студия, которая делает спокойные приложения для платформ Apple.',
       cols: [
-        { h: 'Приложения', l: ['CCV', 'VText', 'FloFi', 'Switcher', 'Telesufler', 'Onit'] },
+        { h: 'Приложения', l: ['CCV', 'VText', 'FloFi', 'Switcher', 'Telesufler', 'Onit', 'PadelTag', 'Clipdeck'] },
       ],
       legal: '© 2026 Kelappa · Сделано не\u00a0спеша в\u00a0Убуде · kelappa.studio',
     },
@@ -279,6 +322,21 @@ const COPY = {
           { name: 'Починить фид вилл',        time: '2 ч\u00a005 м', result: null },
         ],
         total: '3 ч\u00a037 м',
+      },
+      padeltag: {
+        us: 'Мы', them: 'Они', serve: 'подаёт', set: 'Сет 1', games: 'геймы',
+        say: '«Тридцать–пятнадцать. Подаёте вы, встаньте справа»', tag: 'нажата кнопка · +1 очко',
+      },
+      clipdeck: {
+        search: 'Поиск по\u00a0буферу', tabs: ['Буфер', 'Заготовки'],
+        clips: [
+          { k: 'link', v: 'balinsky.info/villa/uluwatu-3br', ago: 'сейчас' },
+          { k: 'text', v: 'Встречу перенесли на\u00a0пн 10:00', ago: '2 мин' },
+          { k: 'color', v: '#E0704A', ago: '9 мин' },
+          { k: 'image', v: 'Снимок экрана 12:41.png', ago: '14 мин' },
+          { k: 'text', v: 'Счёт №2207\u00a0— оплачен', ago: '1 ч' },
+        ],
+        pasted: 'Вставлено',
       },
     },
   },

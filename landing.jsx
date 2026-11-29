@@ -139,6 +139,8 @@ const APP_LINKS = [
   { href: '/switcher/EN-RU-Switcher.dmg',  track: 'dl-switcher' },
   { href: '/teleprompter/Telesufler.dmg',  track: 'dl-telesufler' },
   { href: 'https://kelappa.com/onit/',     track: 'open-onit',     icon: '/icons/onit.png' },
+  { href: 'https://padeltag.app/?from=kelappa', track: 'open-padeltag', icon: '/icons/padeltag.png', round: true },
+  { href: 'https://kelappa.com/clipdeck/', track: 'open-clipdeck', icon: '/icons/clipdeck.png' },
 ];
 const isDownload = (href) => href.endsWith('.dmg');
 const appLinkProps = (link) => ({
@@ -150,7 +152,7 @@ const appLinkProps = (link) => ({
 // `tile` icons are free-form artwork (not a macOS squircle) and sit on a card.
 function AppIcon({ link, name, size, t, fallback }) {
   if (!link.icon) return fallback;
-  const img = <img src={link.icon} alt={`${name} icon`} width={size} height={size} loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain' }} />;
+  const img = <img src={link.icon} alt={`${name} icon`} width={size} height={size} loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: '100%', objectFit: 'contain', borderRadius: link.round ? size * 0.225 : 0 }} />;
   if (!link.tile) return <div style={{ width: size, height: size, flexShrink: 0 }}>{img}</div>;
   return (
     <div style={{ width: size, height: size, flexShrink: 0, borderRadius: size * 0.225, background: t.cream, border: `1px solid ${t.sand}`, padding: size * 0.14, boxSizing: 'border-box' }}>{img}</div>
@@ -245,11 +247,11 @@ function Principles({ t, copy }) {
 // ── APPS ──────────────────────────────────────────────────
 function AppsSection({ t, copy }) {
   const isMobile = useIsMobile();
-  const mocks = [CCVMock, VTextMock, FloFiMock, SwitcherMock, TelesuflerMock, OnitMock];
-  const mockCopy = ['ccv', 'vtext', 'flofi', 'switcher', 'telesufler', 'onit'];
-  const bgs   = ['husk',  'coral', 'lagoon', 'saffron', 'ink',   'sand'];
-  const marks = ['cream', 'cream', 'brown',  'brown',   'coral', 'brown'];
-  const dots  = ['husk',  'coral', 'cream',  'cream',   'cream', 'cream'];
+  const mocks = [CCVMock, VTextMock, FloFiMock, SwitcherMock, TelesuflerMock, OnitMock, PadelTagMock, ClipdeckMock];
+  const mockCopy = ['ccv', 'vtext', 'flofi', 'switcher', 'telesufler', 'onit', 'padeltag', 'clipdeck'];
+  const bgs   = ['husk',  'coral', 'lagoon', 'saffron', 'ink',   'sand',  'ink',   'coral'];
+  const marks = ['cream', 'cream', 'brown',  'brown',   'coral', 'brown', 'cream', 'cream'];
+  const dots  = ['husk',  'coral', 'cream',  'cream',   'cream', 'cream', 'cream', 'cream'];
 
   const resolve = (key) => key === 'brown' ? KELAPPA_BROWN : t[key];
 
