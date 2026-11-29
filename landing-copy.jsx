@@ -14,7 +14,7 @@ const COPY = {
       sub_q: 'Always forgetting things, getting distracted, running late?',
       sub_a: 'We make apps that remember for you.',
       cta_primary: 'See the apps',
-      cta_secondary: 'Read the manifesto',
+      cta_secondary: 'Why we build them',
     },
     manifesto: {
       eyebrow: 'Why we exist',
@@ -113,7 +113,7 @@ const COPY = {
       cols: [
         { h: 'Apps', l: ['CCV', 'VText', 'FloFi', 'Switcher', 'Telesufler', 'Onit', 'PadelTag', 'Clipdeck'] },
       ],
-      legal: '© 2026 Kelappa · Made slowly in Ubud · kelappa.studio',
+      legal: '© 2026 Kelappa · Made slowly in Ubud · kelappa.com',
     },
     mocks: {
       ccv: { file: 'villa_invoice.pdf', parked: 'parked · drag to take', eyebrow: 'The Portal', h: 'Drop anything. Take it anywhere.', count: '3 items parked' },
@@ -183,7 +183,7 @@ const COPY = {
       sub_q: 'Всё забываете, отвлекаетесь и\u00a0опаздываете?',
       sub_a: 'Мы\u00a0делаем приложения, которые помнят за\u00a0вас.',
       cta_primary: 'Смотреть приложения',
-      cta_secondary: 'Прочитать манифест',
+      cta_secondary: 'Зачем мы\u00a0это делаем',
     },
     manifesto: {
       eyebrow: 'Зачем мы\u00a0это делаем',
@@ -282,7 +282,7 @@ const COPY = {
       cols: [
         { h: 'Приложения', l: ['CCV', 'VText', 'FloFi', 'Switcher', 'Telesufler', 'Onit', 'PadelTag', 'Clipdeck'] },
       ],
-      legal: '© 2026 Kelappa · Сделано не\u00a0спеша в\u00a0Убуде · kelappa.studio',
+      legal: '© 2026 Kelappa · Сделано не\u00a0спеша в\u00a0Убуде · kelappa.com',
     },
     mocks: {
       ccv: { file: 'villa_invoice.pdf', parked: 'на\u00a0парковке · тяните, чтобы взять', eyebrow: 'Портал', h: 'Положили\u00a0— забрали где угодно.', count: '3 файла ждут' },

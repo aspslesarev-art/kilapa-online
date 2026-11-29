@@ -159,15 +159,38 @@ function AppIcon({ link, name, size, t, fallback }) {
   );
 }
 
+// Real app icons in the hero, like a home screen. Only apps with an icon.
+function HeroIcons({ isMobile }) {
+  const names = ['CCV', 'VText', 'FloFi', 'Onit', 'PadelTag', 'Clipdeck'];
+  const links = APP_LINKS.filter((l) => l.icon);
+  // px on phones (fixed row of 6), fluid on tablets/desktop so the headline keeps its room
+  const size = isMobile ? 52 : 'clamp(64px, 7.8vw, 112px)';
+  const css = typeof size === 'number' ? `${size}px` : size;
+  return (
+    <div aria-hidden="true" style={{ display: 'grid', gridTemplateColumns: `repeat(${isMobile ? 6 : 3}, ${css})`, gap: isMobile ? 8 : 'clamp(12px, 1.7vw, 24px)' }}>
+      {links.map((l, i) => (
+        <a key={l.icon} href="#apps" tabIndex={-1} style={{
+          display: 'block', width: css, height: css,
+          transform: isMobile ? 'none' : `translateY(${i % 3 === 1 ? 28 : 0}px)`,
+          filter: 'drop-shadow(0 10px 18px rgba(60,30,10,0.16))',
+        }}>
+          <img src={l.icon} alt={names[i]} width="112" height="112" style={{
+            display: 'block', width: '100%', height: '100%', objectFit: 'contain',
+            borderRadius: l.round || l.tile ? '22.5%' : 0,
+            background: l.tile ? '#fffaf0' : 'none', padding: l.tile ? '12%' : 0, boxSizing: 'border-box',
+          }} />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 // ── HERO ───────────────────────────────────────────────────
 function Hero({ t, copy }) {
   const isMobile = useIsMobile();
   return (
     <Sec bg={t.cream} color={t.ink} pad="80px 40px 100px" padMobile="56px 20px 72px" id="top">
-      {/* gradient blobs */}
-      <div style={{ position: 'absolute', right: -200, top: -100, width: 600, height: 600, borderRadius: '50%', background: `radial-gradient(circle at 30% 30%, ${t.saffron}, ${t.coral} 50%, transparent 72%)`, opacity: 0.55, pointerEvents: 'none' }} />
-      <div style={{ position: 'absolute', left: -180, bottom: -240, width: 460, height: 460, borderRadius: '50%', background: `radial-gradient(circle at 40% 40%, ${t.lagoon}, transparent 70%)`, opacity: 0.4, pointerEvents: 'none' }} />
-
+      <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'minmax(0, 1fr) auto', gap: isMobile ? 40 : 64, alignItems: 'center' }}>
       <div style={{ position: 'relative', maxWidth: 920 }}>
         <h1 style={{ fontFamily: "'Hanken Grotesque', sans-serif", fontWeight: 700, fontSize: 'clamp(36px, 8vw, 96px)', letterSpacing: '-0.04em', lineHeight: 0.98, color: t.ink, margin: 0 }}>
           {copy.hero.h_pre}{' '}
@@ -184,13 +207,15 @@ function Hero({ t, copy }) {
             background: KELAPPA_BROWN, color: t.cream, fontSize: 15, padding: '15px 24px',
             borderRadius: 999, textDecoration: 'none', fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 500, whiteSpace: 'nowrap',
-          }}>{copy.hero.cta_primary} →</a>
+          }}>{copy.hero.cta_primary}</a>
           <a href="#manifesto" style={{
             border: `1px solid ${withAlpha(t.husk, '40')}`, color: t.ink, fontSize: 15, padding: '15px 24px',
             borderRadius: 999, textDecoration: 'none', fontFamily: "'Plus Jakarta Sans', sans-serif",
             fontWeight: 500, whiteSpace: 'nowrap',
           }}>{copy.hero.cta_secondary}</a>
         </div>
+      </div>
+      <HeroIcons isMobile={isMobile} />
       </div>
 
     </Sec>
@@ -204,8 +229,7 @@ function Manifesto({ t, copy }) {
     <Sec bg={t.shell} color={t.ink} id="manifesto">
       <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1fr 1.4fr', gap: isMobile ? 28 : 80, alignItems: 'start' }}>
         <div>
-          <Eyebrow color={t.husk}>{copy.manifesto.eyebrow}</Eyebrow>
-          <H color={t.ink} size={54} style={{ marginTop: 16 }}>{copy.manifesto.h}</H>
+          <H color={t.ink} size={54}>{copy.manifesto.h}</H>
         </div>
         <div style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: isMobile ? 17 : 19, lineHeight: 1.6, color: t.ink }}>
           <p style={{ margin: '0 0 22px' }}>{copy.manifesto.p1}</p>
@@ -258,8 +282,7 @@ function AppsSection({ t, copy }) {
   return (
     <Sec bg={t.cream} color={t.ink} id="apps">
       <div style={{ maxWidth: 780, marginBottom: isMobile ? 36 : 64 }}>
-        <Eyebrow color={t.husk}>{copy.apps.eyebrow}</Eyebrow>
-        <H color={t.ink} size={56} style={{ marginTop: 16 }}>{copy.apps.h}</H>
+        <H color={t.ink} size={56}>{copy.apps.h}</H>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? 16 : 22 }}>
@@ -291,14 +314,13 @@ function AppsSection({ t, copy }) {
                       <span key={p} style={{ fontSize: 11, padding: '5px 11px', borderRadius: 999, background: t.cream, color: t.husk, border: `1px solid ${t.sand}`, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 500 }}>{p}</span>
                     ))}
                   </div>
-                  <span style={{ fontSize: 11, letterSpacing: '0.18em', textTransform: 'uppercase', color: a.available ? t.palm : t.husk, fontFamily: "'Plus Jakarta Sans', sans-serif", fontWeight: 600 }}>{copy.apps.status}</span>
                 </div>
                 <a {...appLinkProps(APP_LINKS[i])} style={{
                   display: 'inline-block', marginTop: 22,
                   background: KELAPPA_BROWN, color: t.cream, fontSize: 14, padding: '12px 20px',
                   borderRadius: 999, textDecoration: 'none', fontFamily: "'Plus Jakarta Sans', sans-serif",
                   fontWeight: 500, whiteSpace: 'nowrap',
-                }}>{isDownload(APP_LINKS[i].href) ? copy.apps.download : copy.apps.cta} →</a>
+                }}>{isDownload(APP_LINKS[i].href) ? copy.apps.download : copy.apps.cta}</a>
               </div>
               <div style={{ order: reverse ? 1 : 2, display: 'flex', justifyContent: 'center', maxWidth: '100%', overflow: 'hidden' }}>
                 <div style={{ maxWidth: '100%', transform: isMobile ? 'scale(0.85)' : 'none', transformOrigin: 'center' }}>
@@ -341,21 +363,17 @@ function Studio({ t, copy }) {
 function CtaSection({ t, copy }) {
   return (
     <Sec bg={t.cream} color={t.ink} id="cta" pad="140px 40px 140px" padMobile="80px 20px 80px">
-      <div style={{ position: 'absolute', right: -100, top: -80, width: 380, height: 380, borderRadius: '50%', background: `radial-gradient(circle at 40% 40%, ${t.saffron}, ${t.coral} 55%, transparent 75%)`, opacity: 0.4, pointerEvents: 'none' }} />
-      <div style={{ position: 'relative', maxWidth: 840, textAlign: 'center', margin: '0 auto' }}>
-        <Eyebrow color={t.husk}>{copy.cta.eyebrow}</Eyebrow>
-        <h2 style={{ fontFamily: "'Hanken Grotesque', sans-serif", fontWeight: 700, fontSize: 'clamp(34px, 7vw, 80px)', letterSpacing: '-0.04em', lineHeight: 1.02, color: t.ink, margin: '20px 0 0' }}>
-          {copy.cta.h_pre}{' '}
-          {/* no nowrap around h_post: "одно приложение сегодня." is wider than a phone */}
-          <SmileSpan color={t.coral} height={20}>{copy.cta.h_hl}</SmileSpan>{copy.cta.h_post}
+      <div style={{ position: 'relative', maxWidth: 840 }}>
+        <h2 style={{ fontFamily: "'Hanken Grotesque', sans-serif", fontWeight: 700, fontSize: 'clamp(34px, 6vw, 72px)', letterSpacing: '-0.04em', lineHeight: 1.04, color: t.ink, margin: 0, textWrap: 'balance' }}>
+          {copy.cta.h_pre} {copy.cta.h_hl}{copy.cta.h_post}
         </h2>
-        <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 18, lineHeight: 1.55, color: t.husk, marginTop: 28, maxWidth: 600, marginLeft: 'auto', marginRight: 'auto' }}>{copy.cta.sub}</p>
+        <p style={{ fontFamily: "'Plus Jakarta Sans', sans-serif", fontSize: 18, lineHeight: 1.55, color: t.husk, marginTop: 24, maxWidth: 600 }}>{copy.cta.sub}</p>
         <a href="#apps" style={{
           display: 'inline-block', marginTop: 36,
           background: KELAPPA_BROWN, color: t.cream, fontSize: 16, padding: '17px 28px',
           borderRadius: 999, textDecoration: 'none', fontFamily: "'Plus Jakarta Sans', sans-serif",
           fontWeight: 500, whiteSpace: 'nowrap',
-        }}>{copy.cta.btn} →</a>
+        }}>{copy.cta.btn}</a>
       </div>
     </Sec>
   );
@@ -374,7 +392,7 @@ function Footer({ t, copy }) {
           </div>
           {copy.footer.cols.map((col) => (
             <div key={col.h}>
-              <div style={{ fontSize: 11, letterSpacing: '0.22em', textTransform: 'uppercase', opacity: 0.6, fontWeight: 600 }}>{col.h}</div>
+              <div style={{ fontSize: 14, opacity: 0.6, fontWeight: 600 }}>{col.h}</div>
               <ul style={{ listStyle: 'none', padding: 0, margin: '14px 0 0', display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {col.l.map((item, i) => (
                   <li key={item}><a {...appLinkProps(APP_LINKS[i])} style={{ color: t.cream, opacity: 0.85, textDecoration: 'none', fontSize: 14.5 }}>{item}</a></li>
@@ -385,7 +403,6 @@ function Footer({ t, copy }) {
         </div>
         <div style={{ paddingTop: 24, display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 8 : 0, justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'center', fontSize: 12, color: t.cream, opacity: 0.55 }}>
           <span>{copy.footer.legal}</span>
-          <span>v1.0</span>
         </div>
       </div>
     </footer>
